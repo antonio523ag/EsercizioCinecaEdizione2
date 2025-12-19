@@ -1,6 +1,5 @@
 package dev.antoniogrillo.corsocinecaeddue.service.impl;
 
-import dev.antoniogrillo.corsocinecaeddue.model.Allergene;
 import dev.antoniogrillo.corsocinecaeddue.model.Ingrediente;
 import dev.antoniogrillo.corsocinecaeddue.model.Pietanza;
 import dev.antoniogrillo.corsocinecaeddue.repository.PietanzaRepository;
