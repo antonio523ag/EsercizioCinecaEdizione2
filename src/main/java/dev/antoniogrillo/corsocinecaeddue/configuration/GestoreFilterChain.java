@@ -25,7 +25,7 @@ public class GestoreFilterChain {
     }
 
     @Bean
-    protected SecurityFilterChain getChain(HttpSecurity http) throws Exception {
+    protected SecurityFilterChain getChain(HttpSecurity http) {
         http.csrf(AbstractHttpConfigurer::disable)
                 .sessionManagement(session -> session.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
                 .cors(AbstractHttpConfigurer::disable)

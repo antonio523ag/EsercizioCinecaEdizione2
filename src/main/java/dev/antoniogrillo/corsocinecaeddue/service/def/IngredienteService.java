@@ -2,7 +2,6 @@ package dev.antoniogrillo.corsocinecaeddue.service.def;
 
 import dev.antoniogrillo.corsocinecaeddue.dto.req.AggiungiIngredienteDTO;
 import dev.antoniogrillo.corsocinecaeddue.dto.res.IngredienteResponseDTO;
-import dev.antoniogrillo.corsocinecaeddue.model.Ingrediente;
 
 import java.util.List;
 

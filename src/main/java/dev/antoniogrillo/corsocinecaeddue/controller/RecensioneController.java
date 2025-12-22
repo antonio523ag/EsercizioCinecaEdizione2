@@ -5,6 +5,7 @@ import dev.antoniogrillo.corsocinecaeddue.dto.req.ModificaRecensioneDTO;
 import dev.antoniogrillo.corsocinecaeddue.dto.res.RecensioneReponseDTO;
 import dev.antoniogrillo.corsocinecaeddue.model.Utente;
 import dev.antoniogrillo.corsocinecaeddue.service.def.RecensioneService;
+import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
 import org.springframework.web.bind.annotation.*;
@@ -34,6 +35,7 @@ public class RecensioneController {
     @PutMapping("/user/recensione/update")
     ResponseEntity<RecensioneReponseDTO> update(@RequestBody ModificaRecensioneDTO recensione,UsernamePasswordAuthenticationToken upat) {
         Utente u= (Utente) upat.getPrincipal();
+        if(u==null)return ResponseEntity.status(HttpStatus.FORBIDDEN).build();
         return ResponseEntity.ok( service.update(recensione,u.getId()));
     }
 

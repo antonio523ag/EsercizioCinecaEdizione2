@@ -21,8 +21,8 @@ public class CustomRestControllerAdvice {
 
     @ExceptionHandler(SQLIntegrityConstraintViolationException.class)
     public ResponseEntity<MessageErrorDTO> sqlIntegrityConstraintViolationExceptionHandler(
-            SQLIntegrityConstraintViolationException e, WebRequest request){
-        MessageErrorDTO messageErrorDTO = messageMapper.toMessageErrorDTO(e, request);
+            SQLIntegrityConstraintViolationException e){
+        MessageErrorDTO messageErrorDTO = messageMapper.toMessageErrorDTO(e);
         return new ResponseEntity<>(messageErrorDTO, HttpStatus.CONFLICT);
     }
 }

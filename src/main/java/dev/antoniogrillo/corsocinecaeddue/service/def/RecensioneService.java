@@ -3,7 +3,6 @@ package dev.antoniogrillo.corsocinecaeddue.service.def;
 import dev.antoniogrillo.corsocinecaeddue.dto.req.AggiungiRecensioneDTO;
 import dev.antoniogrillo.corsocinecaeddue.dto.req.ModificaRecensioneDTO;
 import dev.antoniogrillo.corsocinecaeddue.dto.res.RecensioneReponseDTO;
-import dev.antoniogrillo.corsocinecaeddue.model.Recensione;
 import dev.antoniogrillo.corsocinecaeddue.model.Utente;
 
 import java.util.List;

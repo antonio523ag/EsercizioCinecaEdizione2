@@ -1,7 +1,7 @@
 package dev.antoniogrillo.corsocinecaeddue.model;
 
-import com.fasterxml.jackson.annotation.JsonIgnore;
 import jakarta.persistence.*;
+import org.jspecify.annotations.NullMarked;
 import org.springframework.security.core.GrantedAuthority;
 import org.springframework.security.core.authority.SimpleGrantedAuthority;
 import org.springframework.security.core.userdetails.UserDetails;
@@ -17,7 +17,6 @@ public class Utente implements UserDetails {
     private long id;
     @Column(unique = true)
     private String email;
-    @JsonIgnore
     @Column(nullable = false)
     private String password;
     @Column(nullable = false)
@@ -26,9 +25,6 @@ public class Utente implements UserDetails {
     private String cognome;
     @Column(nullable = false)
     private LocalDate dataNascita;
-    @JsonIgnore
-    @OneToMany(mappedBy = "recensore")
-    private List<Recensione> recensioni;
     private Ruolo ruolo;
 
     public Utente() {
@@ -51,6 +47,7 @@ public class Utente implements UserDetails {
     }
 
     @Override
+    @NullMarked
     public Collection<? extends GrantedAuthority> getAuthorities() {
         return List.of(new SimpleGrantedAuthority("ROLE_"+ruolo.name()));
     }
@@ -60,6 +57,7 @@ public class Utente implements UserDetails {
     }
 
     @Override
+    @NullMarked
     public String getUsername() {
         return email;
     }
@@ -92,13 +90,6 @@ public class Utente implements UserDetails {
         this.dataNascita = dataNascita;
     }
 
-    public List<Recensione> getRecensioni() {
-        return recensioni;
-    }
-
-    public void setRecensioni(List<Recensione> recensioni) {
-        this.recensioni = recensioni;
-    }
 
     public Ruolo getRuolo() {
         return ruolo;

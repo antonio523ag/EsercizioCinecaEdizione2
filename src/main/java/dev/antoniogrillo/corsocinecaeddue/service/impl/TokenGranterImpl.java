@@ -5,7 +5,6 @@ import dev.antoniogrillo.corsocinecaeddue.repository.UtenteRepository;
 import dev.antoniogrillo.corsocinecaeddue.service.def.TokenGranterService;
 import io.jsonwebtoken.Claims;
 import io.jsonwebtoken.JwtException;
-import io.jsonwebtoken.JwtParser;
 import io.jsonwebtoken.Jwts;
 import io.jsonwebtoken.io.Decoders;
 import io.jsonwebtoken.security.Keys;
@@ -37,7 +36,7 @@ public class TokenGranterImpl implements TokenGranterService {
 
     @Override
     public Utente getUtenteByToken(String token) {
-        Utente u=null;
+        Utente u;
         try{
         u = getUtente(token);
         }catch(JwtException e){
@@ -55,17 +54,17 @@ public class TokenGranterImpl implements TokenGranterService {
     }
 
     private Claims getClaims(String token){
-        JwtParser p =Jwts.parser()
+        return (Claims)Jwts.parser()
                 .verifyWith(getChiave())
-                .build();
-        Claims c=(Claims)p.parse(token).getPayload();
-        return c;
+                .build()
+                .parse(token).getPayload();
+
     }
 
     @Override
     public String generateToken(Utente u) {
-        long durata = 1000l * 60 * 10;
-        String token= Jwts.builder()
+        long durata = 1000L * 60 * 10;
+        return Jwts.builder()
                 .claims()
                     .add("ruolo",u.getRuolo())
                     .subject(u.getEmail())
@@ -74,6 +73,5 @@ public class TokenGranterImpl implements TokenGranterService {
                 .and()
                 .signWith(getChiave())
                 .compact();
-        return token;
     }
 }

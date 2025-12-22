@@ -4,7 +4,6 @@ import java.time.LocalDateTime;
 
 public class MessageErrorDTO {
     private String message;
-    private String path;
     private LocalDateTime dataOraChiamata;
 
     public String getMessage() {
@@ -13,14 +12,6 @@ public class MessageErrorDTO {
 
     public void setMessage(String message) {
         this.message = message;
-    }
-
-    public String getPath() {
-        return path;
-    }
-
-    public void setPath(String path) {
-        this.path = path;
     }
 
     public LocalDateTime getDataOraChiamata() {

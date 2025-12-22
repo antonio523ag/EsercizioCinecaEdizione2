@@ -1,6 +1,7 @@
 package dev.antoniogrillo.corsocinecaeddue.configuration;
 
 import dev.antoniogrillo.corsocinecaeddue.repository.UtenteRepository;
+import org.jspecify.annotations.NullMarked;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.security.authentication.AuthenticationManager;
@@ -10,6 +11,8 @@ import org.springframework.security.config.annotation.authentication.configurati
 import org.springframework.security.core.userdetails.UserDetailsService;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.security.crypto.password.PasswordEncoder;
+
+import java.util.Objects;
 
 @Configuration
 public class SecurityConfig {
@@ -21,8 +24,9 @@ public class SecurityConfig {
     }
 
     @Bean
+    @NullMarked
     protected UserDetailsService getUserDetailsService(){
-        return (email)->repo.findByEmail(email).orElse(null);
+        return (email)-> Objects.requireNonNull(repo.findByEmail(email).orElse(null));
     }
 
     @Bean

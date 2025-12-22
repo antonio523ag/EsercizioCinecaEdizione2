@@ -1,7 +1,6 @@
 package dev.antoniogrillo.corsocinecaeddue.service.def;
 
 import dev.antoniogrillo.corsocinecaeddue.dto.res.AllergeneResponseDTO;
-import dev.antoniogrillo.corsocinecaeddue.model.Allergene;
 
 import java.util.List;
 
