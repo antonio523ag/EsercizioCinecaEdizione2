@@ -1,13 +1,13 @@
 package dev.antoniogrillo.corsocinecaeddue.controller;
 
-import dev.antoniogrillo.corsocinecaeddue.model.Allergene;
+import dev.antoniogrillo.corsocinecaeddue.dto.res.AllergeneResponseDTO;
 import dev.antoniogrillo.corsocinecaeddue.service.def.AllergeneService;
+import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
 
 @RestController
-@RequestMapping("/allergene")
 public class AllergeneController {
 
     private final AllergeneService service;
@@ -16,29 +16,30 @@ public class AllergeneController {
         this.service = service;
     }
 
-    @GetMapping("/find/id/{id}")
-    Allergene findById(@PathVariable long id){
-        return service.findById(id);
+    @GetMapping("/authorized/allerene/find/id/{id}")
+    ResponseEntity<AllergeneResponseDTO> findById(@PathVariable long id){
+        return ResponseEntity.ok(service.findById(id));
     }
 
-    @PostMapping("/add")
-    Allergene save(@RequestParam String allergene){
-        return service.save(allergene);
+    @PostMapping("/admin/allergene/add")
+    ResponseEntity<AllergeneResponseDTO> save(@RequestParam String allergene){
+        return ResponseEntity.ok( service.save(allergene));
     }
 
-    @DeleteMapping("/delete/{id}")
-    void deleteById(@PathVariable long id){
+    @DeleteMapping("/admin/allergene/delete/{id}")
+    ResponseEntity<Void> deleteById(@PathVariable long id){
         service.deleteById(id);
+        return ResponseEntity.ok().build();
     }
 
-    @GetMapping("/find/all")
-    List<Allergene> findAll(){
-        return service.findAll();
+    @GetMapping("/authorized/allergene/find/all")
+    ResponseEntity<List<AllergeneResponseDTO>> findAll(){
+        return ResponseEntity.ok(service.findAll());
     }
 
-    @GetMapping("/find/nome")
-    Allergene findByNome(@RequestParam String nome){
-        return service.findByNome(nome);
+    @GetMapping("/authorized/allergene/find/nome")
+    ResponseEntity<AllergeneResponseDTO> findByNome(@RequestParam String nome){
+        return ResponseEntity.ok(service.findByNome(nome));
     }
 
 }

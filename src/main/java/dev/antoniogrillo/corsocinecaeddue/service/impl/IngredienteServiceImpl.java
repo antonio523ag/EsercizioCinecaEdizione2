@@ -1,48 +1,48 @@
 package dev.antoniogrillo.corsocinecaeddue.service.impl;
 
+import dev.antoniogrillo.corsocinecaeddue.dto.req.AggiungiIngredienteDTO;
+import dev.antoniogrillo.corsocinecaeddue.dto.res.IngredienteResponseDTO;
+import dev.antoniogrillo.corsocinecaeddue.mapper.IngredienteMapper;
 import dev.antoniogrillo.corsocinecaeddue.model.Allergene;
 import dev.antoniogrillo.corsocinecaeddue.model.Ingrediente;
+import dev.antoniogrillo.corsocinecaeddue.repository.AllergeneRepository;
 import dev.antoniogrillo.corsocinecaeddue.repository.IngredienteRepository;
-import dev.antoniogrillo.corsocinecaeddue.service.def.AllergeneService;
 import dev.antoniogrillo.corsocinecaeddue.service.def.IngredienteService;
 import org.springframework.stereotype.Service;
-
-import java.util.ArrayList;
 import java.util.List;
 
 @Service
 public class IngredienteServiceImpl implements IngredienteService {
 
     private final IngredienteRepository repo;
-    private final AllergeneService allergeneService;
+    private final AllergeneRepository allergeneRepository;
+    private final IngredienteMapper mapper;
 
-    public IngredienteServiceImpl(IngredienteRepository repo, AllergeneService allergeneService) {
+    public IngredienteServiceImpl(IngredienteRepository repo, AllergeneRepository allergeneRepository, IngredienteMapper mapper) {
         this.repo = repo;
-        this.allergeneService = allergeneService;
+        this.mapper = mapper;
+        this.allergeneRepository=allergeneRepository;
     }
 
     @Override
-    public Ingrediente save(Ingrediente ingrediente) {
+    public IngredienteResponseDTO save(AggiungiIngredienteDTO ingrediente) {
         if(ingrediente.getNome()==null && ingrediente.getNome().isBlank())return null;
-        Ingrediente i=findByNome(ingrediente.getNome());
-        if(i!=null)return i;
-        if(ingrediente.getAllergeni()!=null&&!ingrediente.getAllergeni().isEmpty()) {
-            List<Allergene> allergeni=new ArrayList<>();
-            for(Allergene a:ingrediente.getAllergeni()) {
-                Allergene a1=null;
-                if(a.getId()>0) a1=allergeneService.findById(a.getId());
-                if(a1==null&&(a.getNome()!=null && !a.getNome().isBlank())) a1=allergeneService.findByNome(a.getNome());
-                if(a1!=null) allergeni.add(a1);
-                else return null;
-            }
-            ingrediente.setAllergeni(allergeni);
+        Ingrediente i=repo.findByNome(ingrediente.getNome()).orElse(null);
+        if(i!=null)return mapper.toIngredienteResponseDTO(i);
+        i=new Ingrediente();
+        i.setNome(ingrediente.getNome());
+        if(ingrediente.getIdAllergeni()!=null&&!ingrediente.getIdAllergeni().isEmpty()) {
+            List<Allergene> allergeni=allergeneRepository.findAllById(ingrediente.getIdAllergeni());
+            i.setAllergeni(allergeni);
         }
-        return repo.save(ingrediente);
+        i= repo.save(i);
+        return mapper.toIngredienteResponseDTO(i);
     }
 
     @Override
-    public Ingrediente findById(long id) {
-        return repo.findById(id).orElse(null);
+    public IngredienteResponseDTO findById(long id) {
+        Ingrediente i= repo.findById(id).orElseThrow(()->new RuntimeException("nessun ingrediente con id: "+id));
+        return mapper.toIngredienteResponseDTO(i);
     }
 
     @Override
@@ -51,16 +51,14 @@ public class IngredienteServiceImpl implements IngredienteService {
     }
 
     @Override
-    public List<Ingrediente> findAll() {
-        return repo.findAll();
+    public List<IngredienteResponseDTO> findAll() {
+        List<Ingrediente> i= repo.findAll();
+        return mapper.toIngredienteResponseDTO(i);
     }
 
     @Override
-    public Ingrediente findByNome(String nome) {
-        List<Ingrediente> ingredienti=repo.findAll();
-        for(Ingrediente i:ingredienti) {
-            if(i.getNome().equalsIgnoreCase(nome.trim())) return i;
-        }
-        return null;
+    public IngredienteResponseDTO findByNome(String nome) {
+        Ingrediente i=repo.findByNome(nome).orElseThrow(()->new RuntimeException("nessun ingrediente con nome: "+nome));
+        return mapper.toIngredienteResponseDTO(i);
     }
 }

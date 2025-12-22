@@ -1,7 +1,11 @@
 package dev.antoniogrillo.corsocinecaeddue.service.impl;
 
+import dev.antoniogrillo.corsocinecaeddue.dto.req.AggiungiPietanzaDTO;
+import dev.antoniogrillo.corsocinecaeddue.dto.res.PietanzaResponseDTO;
+import dev.antoniogrillo.corsocinecaeddue.mapper.PietanzaMapper;
 import dev.antoniogrillo.corsocinecaeddue.model.Ingrediente;
 import dev.antoniogrillo.corsocinecaeddue.model.Pietanza;
+import dev.antoniogrillo.corsocinecaeddue.repository.IngredienteRepository;
 import dev.antoniogrillo.corsocinecaeddue.repository.PietanzaRepository;
 import dev.antoniogrillo.corsocinecaeddue.service.def.IngredienteService;
 import dev.antoniogrillo.corsocinecaeddue.service.def.PietanzaService;
@@ -14,37 +18,35 @@ import java.util.List;
 public class PietanzaServiceImpl implements PietanzaService {
 
     private final PietanzaRepository repo;
-    private final IngredienteService ingredienteService;
+    private final IngredienteRepository ingredienteRepository;
+    private final PietanzaMapper mapper;
 
-    public PietanzaServiceImpl(PietanzaRepository repo, IngredienteService ingredienteService) {
+    public PietanzaServiceImpl(PietanzaRepository repo, IngredienteRepository ingredienteRepository, PietanzaMapper mapper) {
         this.repo = repo;
-        this.ingredienteService = ingredienteService;
+        this.ingredienteRepository = ingredienteRepository;
+        this.mapper = mapper;
     }
 
 
     @Override
-    public Pietanza save(Pietanza pietanza) {
+    public PietanzaResponseDTO save(AggiungiPietanzaDTO pietanza) {
         if(pietanza.getNome()==null && pietanza.getNome().isBlank())return null;
-        Pietanza p1=findByNome(pietanza.getNome());
-        if(p1!=null)return p1;
-        if(pietanza.getIngredienti()!=null&&!pietanza.getIngredienti().isEmpty()) {
-            List<Ingrediente> ingredienti=new ArrayList<>();
-            for(Ingrediente i:pietanza.getIngredienti()) {
-                Ingrediente i1=null;
-                if(i.getId()>0) i1=ingredienteService.findById(i.getId());
-                if(i1==null&&(i.getNome()!=null && !i.getNome().isBlank())) i1=ingredienteService.findByNome(i.getNome());
-                if(i1!=null) ingredienti.add(i1);
-                else return null;
-            }
-            pietanza.setIngredienti(ingredienti);
+        Pietanza p1=repo.findByNome(pietanza.getNome()).orElse(null);
+        if(p1==null){
+            p1=new Pietanza();
+            p1.setNome(pietanza.getNome());
+            List<Ingrediente> ingredienti=ingredienteRepository.findAllById(pietanza.getIdIngredienti());
+            p1.setIngredienti(ingredienti);
+            p1=repo.save(p1);
         }
-        return repo.save(pietanza);
+        return mapper.toPietanzaResponseDTO(p1);
     }
 
 
     @Override
-    public Pietanza findById(long id) {
-        return repo.findById(id).orElse(null);
+    public PietanzaResponseDTO findById(long id) {
+        Pietanza p= repo.findById(id).orElseThrow(()->new RuntimeException("nessuna pietanza con id: "+id));
+        return mapper.toPietanzaResponseDTO(p);
     }
 
     @Override
@@ -53,16 +55,13 @@ public class PietanzaServiceImpl implements PietanzaService {
     }
 
     @Override
-    public List<Pietanza> findAll() {
-        return repo.findAll();
+    public List<PietanzaResponseDTO> findAll() {
+        return mapper.toPietanzaResponseDTO(repo.findAll());
     }
 
     @Override
-    public Pietanza findByNome(String nome) {
-        List<Pietanza> pietanze=repo.findAll();
-        for(Pietanza p:pietanze) {
-            if(p.getNome().equalsIgnoreCase(nome.trim())) return p;
-        }
-        return null;
+    public PietanzaResponseDTO findByNome(String nome) {
+        Pietanza p= repo.findByNome(nome).orElseThrow(()->new RuntimeException("nessuna pietanza con nome: "+nome));
+        return mapper.toPietanzaResponseDTO(p);
     }
 }

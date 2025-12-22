@@ -1,0 +1,12 @@
+spring:
+  web:
+    error:
+      include-message: ALWAYS
+      include-stacktrace: ALWAYS
+      include-binding-errors: always
+      include-exception: true
+
+
+custom:
+  tag:
+    chiave: VgANMiP443iVLJdyd5Qe9y9aH2URfc5U5VWLeFKTAwydHdCk4S

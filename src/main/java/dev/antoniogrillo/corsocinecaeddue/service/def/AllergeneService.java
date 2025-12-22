@@ -1,14 +1,15 @@
 package dev.antoniogrillo.corsocinecaeddue.service.def;
 
+import dev.antoniogrillo.corsocinecaeddue.dto.res.AllergeneResponseDTO;
 import dev.antoniogrillo.corsocinecaeddue.model.Allergene;
 
 import java.util.List;
 
 public interface AllergeneService {
 
-    Allergene findById(long id);
-    Allergene save(String allergene);
+    AllergeneResponseDTO findById(long id);
+    AllergeneResponseDTO save(String allergene);
     void deleteById(long id);
-    List<Allergene> findAll();
-    Allergene findByNome(String nome);
+    List<AllergeneResponseDTO> findAll();
+    AllergeneResponseDTO findByNome(String nome);
 }

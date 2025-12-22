@@ -1,9 +1,13 @@
 package dev.antoniogrillo.corsocinecaeddue.service.impl;
 
+import dev.antoniogrillo.corsocinecaeddue.dto.res.AllergeneResponseDTO;
+import dev.antoniogrillo.corsocinecaeddue.mapper.AllergeneMapper;
 import dev.antoniogrillo.corsocinecaeddue.model.Allergene;
 import dev.antoniogrillo.corsocinecaeddue.repository.AllergeneRepository;
 import dev.antoniogrillo.corsocinecaeddue.service.def.AllergeneService;
+import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
+import org.springframework.web.server.ResponseStatusException;
 
 import java.util.List;
 
@@ -11,23 +15,28 @@ import java.util.List;
 public class AllergeneServiceImpl implements AllergeneService {
 
     private final AllergeneRepository repo;
+    private final AllergeneMapper mapper;
 
-    public AllergeneServiceImpl(AllergeneRepository repo) {
+    public AllergeneServiceImpl(AllergeneRepository repo,AllergeneMapper mapper) {
         this.repo = repo;
+        this.mapper = mapper;
     }
 
     @Override
-    public Allergene findById(long id) {
-        return repo.findById(id).orElse(null);
+    public AllergeneResponseDTO findById(long id) {
+        Allergene a =repo.findById(id).orElseThrow(()->new ResponseStatusException(HttpStatus.NOT_FOUND, "nessun allergene con id: "+id));
+        return mapper.toAllergeneResponseDTO(a);
     }
 
     @Override
-    public Allergene save(String allergene) {
-       Allergene a=findByNome(allergene);
-       if(a!=null)return a;
-       a=new Allergene();
-       a.setNome(allergene);
-       return repo.save(a);
+    public AllergeneResponseDTO save(String allergene) {
+       Allergene a=repo.findByNome(allergene.toLowerCase().trim()).orElse(null);
+        if(a==null) {
+            a = new Allergene();
+            a.setNome(allergene.toLowerCase().trim());
+            a = repo.save(a);
+        }
+       return mapper.toAllergeneResponseDTO(a);
     }
 
     @Override
@@ -36,15 +45,13 @@ public class AllergeneServiceImpl implements AllergeneService {
     }
 
     @Override
-    public List<Allergene> findAll() {
-        return repo.findAll();
+    public List<AllergeneResponseDTO> findAll() {
+        return mapper.toAllergeneResponseDTO(repo.findAll());
     }
+
     @Override
-    public Allergene findByNome(String nome){
-        List<Allergene> allergene=repo.findAll();
-        for(Allergene a:allergene) {
-            if(a.getNome().equalsIgnoreCase(nome.trim())) return a;
-        }
-        return null;
+    public AllergeneResponseDTO findByNome(String nome){
+        Allergene a= repo.findByNome(nome).orElseThrow(()->new ResponseStatusException(HttpStatus.NOT_FOUND, "nessun allergene con nome: "+nome));
+        return mapper.toAllergeneResponseDTO(a);
     }
 }

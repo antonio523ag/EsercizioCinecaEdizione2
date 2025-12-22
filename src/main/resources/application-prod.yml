@@ -1,0 +1,8 @@
+spring:
+  web:
+    error:
+      include-message: ALWAYS
+
+custom:
+  tag:
+    chiave: 3PD2bGD4kudyLxpkZySi4pgejPbxkK8oofgSqgXHufH2bZRNTv

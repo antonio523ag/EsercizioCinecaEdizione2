@@ -1,13 +1,17 @@
 package dev.antoniogrillo.corsocinecaeddue.controller;
 
-import dev.antoniogrillo.corsocinecaeddue.model.Recensione;
+import dev.antoniogrillo.corsocinecaeddue.dto.req.AggiungiRecensioneDTO;
+import dev.antoniogrillo.corsocinecaeddue.dto.req.ModificaRecensioneDTO;
+import dev.antoniogrillo.corsocinecaeddue.dto.res.RecensioneReponseDTO;
+import dev.antoniogrillo.corsocinecaeddue.model.Utente;
 import dev.antoniogrillo.corsocinecaeddue.service.def.RecensioneService;
+import org.springframework.http.ResponseEntity;
+import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
 
 @RestController
-@RequestMapping("/recensione")
 public class RecensioneController {
 
     private final RecensioneService service;
@@ -16,28 +20,30 @@ public class RecensioneController {
         this.service = service;
     }
 
-    @PostMapping("/add")
-    Recensione save(@RequestBody Recensione recensione){
-        return service.save(recensione);
+    @PostMapping("/user/recensione/add")
+    ResponseEntity<RecensioneReponseDTO> save(@RequestBody AggiungiRecensioneDTO recensione, UsernamePasswordAuthenticationToken upat){
+        Utente u= (Utente) upat.getPrincipal();
+        return ResponseEntity.ok(service.save(recensione,u));
     }
 
-    @GetMapping("/find/id/{id}")
-    Recensione findById(@PathVariable long id){
-        return service.findById(id);
+    @GetMapping("/all/recensione/find/id/{id}")
+    ResponseEntity<RecensioneReponseDTO> findById(@PathVariable long id){
+        return ResponseEntity.ok( service.findById(id));
     }
 
-    @PutMapping("/update")
-    Recensione update(@RequestBody Recensione recensione) {
-        return service.update(recensione);
+    @PutMapping("/user/recensione/update")
+    ResponseEntity<RecensioneReponseDTO> update(@RequestBody ModificaRecensioneDTO recensione,UsernamePasswordAuthenticationToken upat) {
+        Utente u= (Utente) upat.getPrincipal();
+        return ResponseEntity.ok( service.update(recensione,u.getId()));
     }
 
-    @GetMapping("/find/pietanza/{id}")
-    List<Recensione> findByPietanzaId(@PathVariable long id){
-        return service.findByPietanzaId(id);
+    @GetMapping("/all/recensione/find/pietanza/{id}")
+    ResponseEntity<List<RecensioneReponseDTO>> findByPietanzaId(@PathVariable long id){
+        return ResponseEntity.ok( service.findByPietanzaId(id));
     }
 
-    @GetMapping("/find/utente/{id}")
-    List<Recensione> findByUtenteId(@PathVariable long id){
-        return service.findByUtenteId(id);
+    @GetMapping("/all/recensione/find/utente/{id}")
+    ResponseEntity<List<RecensioneReponseDTO>> findByUtenteId(@PathVariable long id){
+        return ResponseEntity.ok( service.findByUtenteId(id));
     }
 }

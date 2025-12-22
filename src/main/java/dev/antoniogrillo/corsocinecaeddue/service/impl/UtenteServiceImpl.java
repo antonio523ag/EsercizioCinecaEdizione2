@@ -1,9 +1,18 @@
 package dev.antoniogrillo.corsocinecaeddue.service.impl;
 
+import dev.antoniogrillo.corsocinecaeddue.dto.req.LoginRequestDTO;
+import dev.antoniogrillo.corsocinecaeddue.dto.req.RegistraUtenteDTO;
+import dev.antoniogrillo.corsocinecaeddue.dto.res.LoginResponseDTO;
+import dev.antoniogrillo.corsocinecaeddue.dto.res.UtenteResponseDTO;
+import dev.antoniogrillo.corsocinecaeddue.mapper.UtenteMapper;
+import dev.antoniogrillo.corsocinecaeddue.model.Ruolo;
 import dev.antoniogrillo.corsocinecaeddue.model.Utente;
 import dev.antoniogrillo.corsocinecaeddue.repository.UtenteRepository;
+import dev.antoniogrillo.corsocinecaeddue.service.def.TokenGranterService;
 import dev.antoniogrillo.corsocinecaeddue.service.def.UtenteService;
+import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
+import org.springframework.web.server.ResponseStatusException;
 
 import java.util.List;
 
@@ -11,44 +20,61 @@ import java.util.List;
 public class UtenteServiceImpl implements UtenteService {
 
     private final UtenteRepository repo;
+    private final UtenteMapper mapper;
+    private final TokenGranterService tokenGranter;
 
-    public UtenteServiceImpl(UtenteRepository repo) {
+    public UtenteServiceImpl(UtenteRepository repo, UtenteMapper mapper, TokenGranterService tokenGranter) {
         this.repo = repo;
+        this.mapper = mapper;
+        this.tokenGranter = tokenGranter;
     }
 
     @Override
-    public Utente save(Utente utente) {
-        if(utente.getId() !=0) return null;
-        if(utente.getEmail()==null || utente.getEmail().isEmpty()) return null;
-        if(utente.getPassword()==null || utente.getPassword().isEmpty()) return null;
-        if(utente.getNome()==null || utente.getNome().isEmpty()) return null;
-        if(utente.getCognome()==null || utente.getCognome().isEmpty()) return null;
-        if(utente.getDataNascita()==null) return null;
-        Utente u =findByEmail(utente.getEmail());
-        if(u!=null) return null;
-        utente.setEmail(utente.getEmail().toLowerCase().trim());
-        return repo.save(utente);
+    public UtenteResponseDTO save(RegistraUtenteDTO utente) {
+        return save(utente,Ruolo.UTENTE);
     }
 
     @Override
-    public Utente login(String username, String password) {
-        Utente u = findByEmail(username);
-        if(u==null) return null;
-        if(u.getPassword().equals(password)) return u;
-        return null;
+    public LoginResponseDTO login(LoginRequestDTO request) {
+        Utente u = repo.findByEmailAndPassword(request.getUsername(), request.getPassword()).orElseThrow(()->new ResponseStatusException(HttpStatus.BAD_REQUEST,"username o password errati"));
+        LoginResponseDTO l=new LoginResponseDTO();
+        l.setToken(tokenGranter.generateToken(u));
+        l.setUtente(mapper.toUtenteResponseDTO(u));
+        return l;
     }
 
     @Override
-    public Utente findByEmail(String email) {
-        List<Utente> utenti=repo.findAll();
-        for(Utente u:utenti) {
-            if(u.getEmail().equalsIgnoreCase(email.trim())) return u;
-        }
-        return null;
+    public UtenteResponseDTO saveAdmin(RegistraUtenteDTO utente) {
+        return save(utente,Ruolo.ADMIN);
     }
 
     @Override
-    public Utente findById(long id) {
-        return repo.findById(id).orElse(null);
+    public List<UtenteResponseDTO> findAll() {
+        return mapper.toUtenteResponseDTOList(repo.findAll());
+    }
+
+    @Override
+    public UtenteResponseDTO promuovi(long id) {
+        Utente u=repo.findById(id).orElseThrow(()->new ResponseStatusException(HttpStatus.NOT_FOUND,"utente non trovato"));
+        u.setRuolo(Ruolo.ADMIN);
+        u=repo.save(u);
+        return mapper.toUtenteResponseDTO(u);
+    }
+
+    private UtenteResponseDTO save(RegistraUtenteDTO utente,Ruolo ruolo){
+        chekUtente(utente);
+        Utente u=mapper.toUtente(utente);
+        u.setRuolo(ruolo);
+        u=repo.save(u);
+        return mapper.toUtenteResponseDTO(u);
+    }
+
+    private void chekUtente(RegistraUtenteDTO utente){
+        if(utente.getUsername()==null || utente.getUsername().isEmpty()) throw new ResponseStatusException(HttpStatus.BAD_REQUEST,"username non valido");
+        if(utente.getPassword()==null || utente.getPassword().isEmpty()) throw new ResponseStatusException(HttpStatus.BAD_REQUEST,"password non valida");
+        if(utente.getNome()==null || utente.getNome().isEmpty()) throw new ResponseStatusException(HttpStatus.BAD_REQUEST,"nome non valido");
+        if(utente.getCognome()==null || utente.getCognome().isEmpty()) throw new ResponseStatusException(HttpStatus.BAD_REQUEST,"cognome non valido");
+        if(utente.getDataDiNascita()==null) throw new ResponseStatusException(HttpStatus.BAD_REQUEST,"data di nascita non valida");
+        if(!utente.getPassword().equals(utente.getPasswordRipetuta())) throw new ResponseStatusException(HttpStatus.BAD_REQUEST,"password non corrispondono");
     }
 }
