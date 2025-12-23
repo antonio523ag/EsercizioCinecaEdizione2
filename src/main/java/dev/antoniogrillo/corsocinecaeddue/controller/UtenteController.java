@@ -49,10 +49,11 @@ public class UtenteController {
         return ResponseEntity.ok(service.promuovi(id));
     }
 
-    @PostMapping("/admin/utente/promuovi/{id}")
+    @PutMapping("/authorized/utente/password/update")
     ResponseEntity<Void> cambiaPassword(@RequestBody CambiaPasswordRequestDTO request, @AuthenticationPrincipal UserDetails userDetails){
         Utente u=(Utente) userDetails;
-        return ResponseEntity.ok(service.cambiaPassword(request,u.getId()));
+        service.cambiaPassword(request,u.getId());
+        return ResponseEntity.ok().build();
     }
 
 

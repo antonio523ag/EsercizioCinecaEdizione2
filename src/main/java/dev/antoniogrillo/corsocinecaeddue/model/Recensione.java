@@ -3,6 +3,9 @@ package dev.antoniogrillo.corsocinecaeddue.model;
 import jakarta.persistence.*;
 import lombok.Getter;
 import lombok.Setter;
+import org.hibernate.annotations.CreationTimestamp;
+
+import java.time.LocalDateTime;
 
 @Setter
 @Getter
@@ -20,6 +23,9 @@ public class Recensione {
     private Pietanza pietanza;
     @Column(nullable = false)
     private int voto;
+    @Column(nullable = false,updatable = false,insertable = false,columnDefinition = "TIMESTAMP DEFAULT CURRENT_TIMESTAMP")
+    @CreationTimestamp
+    private LocalDateTime dataCreazione;
     @Version
     private long version;
 

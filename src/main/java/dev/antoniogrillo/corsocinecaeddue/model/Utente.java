@@ -31,9 +31,6 @@ public class Utente implements UserDetails {
     private LocalDate dataNascita;
     private Ruolo ruolo;
 
-    public Utente() {
-    }
-
     @Override
     @NullMarked
     public Collection<? extends GrantedAuthority> getAuthorities() {
