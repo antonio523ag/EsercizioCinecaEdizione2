@@ -2,20 +2,18 @@ package dev.antoniogrillo.corsocinecaeddue.mapper;
 
 import dev.antoniogrillo.corsocinecaeddue.dto.res.RecensioneReponseDTO;
 import dev.antoniogrillo.corsocinecaeddue.model.Recensione;
+import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Component;
 
 import java.util.ArrayList;
 import java.util.List;
 
 @Component
+@RequiredArgsConstructor
 public class RecensioneMapper {
     private final UtenteMapper utenteMapper;
     private final PietanzaMapper pietanzaMapper;
 
-    public RecensioneMapper(UtenteMapper utenteMapper, PietanzaMapper pietanzaMapper) {
-        this.utenteMapper = utenteMapper;
-        this.pietanzaMapper = pietanzaMapper;
-    }
 
     public RecensioneReponseDTO toRecensioneResponseDTO(Recensione recensione){
         RecensioneReponseDTO r= new RecensioneReponseDTO();
@@ -23,6 +21,7 @@ public class RecensioneMapper {
         r.setVoto(recensione.getVoto());
         r.setUtente(utenteMapper.toUtenteResponseDTO(recensione.getRecensore()));
         r.setPietanza(pietanzaMapper.toPietanzaResponseDTO(recensione.getPietanza()));
+        r.setVersion(recensione.getVersion());
         return r;
     }
 

@@ -3,19 +3,18 @@ package dev.antoniogrillo.corsocinecaeddue.controller;
 import dev.antoniogrillo.corsocinecaeddue.dto.req.AggiungiIngredienteDTO;
 import dev.antoniogrillo.corsocinecaeddue.dto.res.IngredienteResponseDTO;
 import dev.antoniogrillo.corsocinecaeddue.service.def.IngredienteService;
+import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
 
 @RestController
+@RequiredArgsConstructor
 public class IngredienteController {
 
     private final IngredienteService service;
 
-    public IngredienteController(IngredienteService service) {
-        this.service = service;
-    }
 
     @PostMapping("(/authorized/ingrediente/add")
     ResponseEntity<IngredienteResponseDTO> save(@RequestBody AggiungiIngredienteDTO ingrediente){

@@ -5,25 +5,26 @@ import dev.antoniogrillo.corsocinecaeddue.dto.req.ModificaRecensioneDTO;
 import dev.antoniogrillo.corsocinecaeddue.dto.res.RecensioneReponseDTO;
 import dev.antoniogrillo.corsocinecaeddue.model.Utente;
 import dev.antoniogrillo.corsocinecaeddue.service.def.RecensioneService;
+import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
+import org.springframework.security.core.annotation.AuthenticationPrincipal;
+import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
 
 @RestController
+@RequiredArgsConstructor
 public class RecensioneController {
 
     private final RecensioneService service;
 
-    public RecensioneController(RecensioneService service) {
-        this.service = service;
-    }
 
     @PostMapping("/user/recensione/add")
-    ResponseEntity<RecensioneReponseDTO> save(@RequestBody AggiungiRecensioneDTO recensione, UsernamePasswordAuthenticationToken upat){
-        Utente u= (Utente) upat.getPrincipal();
+    ResponseEntity<RecensioneReponseDTO> save(@RequestBody AggiungiRecensioneDTO recensione, @AuthenticationPrincipal UserDetails upat){
+        Utente u= (Utente) upat;
         return ResponseEntity.ok(service.save(recensione,u));
     }
 
@@ -33,8 +34,8 @@ public class RecensioneController {
     }
 
     @PutMapping("/user/recensione/update")
-    ResponseEntity<RecensioneReponseDTO> update(@RequestBody ModificaRecensioneDTO recensione,UsernamePasswordAuthenticationToken upat) {
-        Utente u= (Utente) upat.getPrincipal();
+    ResponseEntity<RecensioneReponseDTO> update(@RequestBody ModificaRecensioneDTO recensione, @AuthenticationPrincipal UserDetails upat) {
+        Utente u= (Utente) upat;
         if(u==null)return ResponseEntity.status(HttpStatus.FORBIDDEN).build();
         return ResponseEntity.ok( service.update(recensione,u.getId()));
     }

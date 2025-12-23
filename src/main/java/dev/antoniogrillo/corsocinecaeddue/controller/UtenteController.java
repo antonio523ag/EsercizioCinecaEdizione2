@@ -1,23 +1,25 @@
 package dev.antoniogrillo.corsocinecaeddue.controller;
 
+import dev.antoniogrillo.corsocinecaeddue.dto.req.CambiaPasswordRequestDTO;
 import dev.antoniogrillo.corsocinecaeddue.dto.req.LoginRequestDTO;
 import dev.antoniogrillo.corsocinecaeddue.dto.req.RegistraUtenteDTO;
 import dev.antoniogrillo.corsocinecaeddue.dto.res.LoginResponseDTO;
 import dev.antoniogrillo.corsocinecaeddue.dto.res.UtenteResponseDTO;
+import dev.antoniogrillo.corsocinecaeddue.model.Utente;
 import dev.antoniogrillo.corsocinecaeddue.service.def.UtenteService;
+import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.core.annotation.AuthenticationPrincipal;
+import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
 
 @RestController
+@RequiredArgsConstructor
 public class UtenteController {
 
     private final UtenteService service;
-
-    public UtenteController(UtenteService service) {
-        this.service = service;
-    }
 
     @PostMapping("/all/utente/add")
     ResponseEntity<UtenteResponseDTO> save(@RequestBody RegistraUtenteDTO utente){
@@ -46,5 +48,13 @@ public class UtenteController {
     ResponseEntity<UtenteResponseDTO> promuoviAdmin(@PathVariable long id){
         return ResponseEntity.ok(service.promuovi(id));
     }
+
+    @PostMapping("/admin/utente/promuovi/{id}")
+    ResponseEntity<Void> cambiaPassword(@RequestBody CambiaPasswordRequestDTO request, @AuthenticationPrincipal UserDetails userDetails){
+        Utente u=(Utente) userDetails;
+        return ResponseEntity.ok(service.cambiaPassword(request,u.getId()));
+    }
+
+
 
 }

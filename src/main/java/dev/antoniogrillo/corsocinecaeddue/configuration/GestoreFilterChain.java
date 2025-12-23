@@ -2,6 +2,7 @@ package dev.antoniogrillo.corsocinecaeddue.configuration;
 
 import dev.antoniogrillo.corsocinecaeddue.filter.JwtFilter;
 import dev.antoniogrillo.corsocinecaeddue.model.Ruolo;
+import lombok.RequiredArgsConstructor;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.security.authentication.AuthenticationProvider;
@@ -14,15 +15,11 @@ import org.springframework.security.web.authentication.UsernamePasswordAuthentic
 
 @Configuration
 @EnableWebSecurity
+@RequiredArgsConstructor
 public class GestoreFilterChain {
 
     private final JwtFilter filter;
     private final AuthenticationProvider provider;
-
-    public GestoreFilterChain(JwtFilter filter, AuthenticationProvider provider) {
-        this.filter = filter;
-        this.provider = provider;
-    }
 
     @Bean
     protected SecurityFilterChain getChain(HttpSecurity http) {

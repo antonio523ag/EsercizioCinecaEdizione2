@@ -1,24 +1,14 @@
 package dev.antoniogrillo.corsocinecaeddue.dto.req;
 
+import lombok.Getter;
+import lombok.Setter;
+
 import java.util.List;
 
+@Setter
+@Getter
 public class AggiungiPietanzaDTO {
     private String nome;
     private List<Long> idIngredienti;
 
-    public String getNome() {
-        return nome;
-    }
-
-    public void setNome(String nome) {
-        this.nome = nome;
-    }
-
-    public List<Long> getIdIngredienti() {
-        return idIngredienti;
-    }
-
-    public void setIdIngredienti(List<Long> idIngredienti) {
-        this.idIngredienti = idIngredienti;
-    }
 }

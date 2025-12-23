@@ -2,9 +2,13 @@ package dev.antoniogrillo.corsocinecaeddue.model;
 
 import com.fasterxml.jackson.annotation.JsonIgnore;
 import jakarta.persistence.*;
+import lombok.Getter;
+import lombok.Setter;
 
 import java.util.List;
 
+@Setter
+@Getter
 @Entity
 public class Pietanza {
     @Id
@@ -18,31 +22,6 @@ public class Pietanza {
     private List<Recensione> recensioni;
 
     public Pietanza() {
-    }
-    public long getId() {
-        return id;
-    }
-    public void setId(long id) {
-        this.id = id;
-    }
-    public String getNome() {
-        return nome;
-    }
-    public void setNome(String nome) {
-        this.nome = nome;
-    }
-    public List<Ingrediente> getIngredienti() {
-        return ingredienti;
-    }
-    public void setIngredienti(List<Ingrediente> ingredienti) {
-        this.ingredienti = ingredienti;
-    }
-
-    public List<Recensione> getRecensioni() {
-        return recensioni;
-    }
-    public void setRecensioni(List<Recensione> recensioni) {
-        this.recensioni = recensioni;
     }
 
 

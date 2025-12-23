@@ -11,6 +11,7 @@ import dev.antoniogrillo.corsocinecaeddue.repository.PietanzaRepository;
 import dev.antoniogrillo.corsocinecaeddue.repository.RecensioneRepository;
 import dev.antoniogrillo.corsocinecaeddue.repository.UtenteRepository;
 import dev.antoniogrillo.corsocinecaeddue.service.def.RecensioneService;
+import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
 import org.springframework.web.server.ResponseStatusException;
@@ -18,19 +19,13 @@ import org.springframework.web.server.ResponseStatusException;
 import java.util.List;
 
 @Service
+@RequiredArgsConstructor
 public class RecensioneServiceImpl implements RecensioneService {
 
     private final RecensioneRepository repo;
     private final UtenteRepository utenteRepository;
     private final PietanzaRepository pietanzaRepository;
     private final RecensioneMapper mapper;
-
-    public RecensioneServiceImpl(RecensioneRepository repo, UtenteRepository utenteRepository, PietanzaRepository pietanzaRepository, RecensioneMapper mapper) {
-        this.repo = repo;
-        this.utenteRepository = utenteRepository;
-        this.pietanzaRepository = pietanzaRepository;
-        this.mapper = mapper;
-    }
 
 
     @Override

@@ -1,24 +1,13 @@
 package dev.antoniogrillo.corsocinecaeddue.dto.res;
 
+import lombok.Getter;
+import lombok.Setter;
+
+@Setter
+@Getter
 public class LoginResponseDTO {
 
     private String token;
-
     private UtenteResponseDTO utente;
 
-    public String getToken() {
-        return token;
-    }
-
-    public void setToken(String token) {
-        this.token = token;
-    }
-
-    public UtenteResponseDTO getUtente() {
-        return utente;
-    }
-
-    public void setUtente(UtenteResponseDTO utente) {
-        this.utente = utente;
-    }
 }

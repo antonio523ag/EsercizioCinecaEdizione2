@@ -2,19 +2,18 @@ package dev.antoniogrillo.corsocinecaeddue.controller;
 
 import dev.antoniogrillo.corsocinecaeddue.dto.res.AllergeneResponseDTO;
 import dev.antoniogrillo.corsocinecaeddue.service.def.AllergeneService;
+import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
 
 @RestController
+@RequiredArgsConstructor
 public class AllergeneController {
 
     private final AllergeneService service;
 
-    public AllergeneController(AllergeneService service) {
-        this.service = service;
-    }
 
     @GetMapping("/authorized/allerene/find/id/{id}")
     ResponseEntity<AllergeneResponseDTO> findById(@PathVariable long id){

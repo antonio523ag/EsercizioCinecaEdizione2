@@ -5,6 +5,7 @@ import dev.antoniogrillo.corsocinecaeddue.mapper.AllergeneMapper;
 import dev.antoniogrillo.corsocinecaeddue.model.Allergene;
 import dev.antoniogrillo.corsocinecaeddue.repository.AllergeneRepository;
 import dev.antoniogrillo.corsocinecaeddue.service.def.AllergeneService;
+import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
 import org.springframework.web.server.ResponseStatusException;
@@ -12,15 +13,12 @@ import org.springframework.web.server.ResponseStatusException;
 import java.util.List;
 
 @Service
+@RequiredArgsConstructor
 public class AllergeneServiceImpl implements AllergeneService {
 
     private final AllergeneRepository repo;
     private final AllergeneMapper mapper;
 
-    public AllergeneServiceImpl(AllergeneRepository repo,AllergeneMapper mapper) {
-        this.repo = repo;
-        this.mapper = mapper;
-    }
 
     @Override
     public AllergeneResponseDTO findById(long id) {

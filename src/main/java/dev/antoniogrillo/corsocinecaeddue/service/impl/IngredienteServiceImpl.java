@@ -8,21 +8,19 @@ import dev.antoniogrillo.corsocinecaeddue.model.Ingrediente;
 import dev.antoniogrillo.corsocinecaeddue.repository.AllergeneRepository;
 import dev.antoniogrillo.corsocinecaeddue.repository.IngredienteRepository;
 import dev.antoniogrillo.corsocinecaeddue.service.def.IngredienteService;
+import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import java.util.List;
 
 @Service
+@RequiredArgsConstructor
 public class IngredienteServiceImpl implements IngredienteService {
 
     private final IngredienteRepository repo;
     private final AllergeneRepository allergeneRepository;
     private final IngredienteMapper mapper;
 
-    public IngredienteServiceImpl(IngredienteRepository repo, AllergeneRepository allergeneRepository, IngredienteMapper mapper) {
-        this.repo = repo;
-        this.mapper = mapper;
-        this.allergeneRepository=allergeneRepository;
-    }
+
 
     @Override
     public IngredienteResponseDTO save(AggiungiIngredienteDTO ingrediente) {

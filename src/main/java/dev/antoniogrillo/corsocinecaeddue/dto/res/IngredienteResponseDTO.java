@@ -1,33 +1,15 @@
 package dev.antoniogrillo.corsocinecaeddue.dto.res;
 
+import lombok.Getter;
+import lombok.Setter;
+
 import java.util.List;
 
+@Setter
+@Getter
 public class IngredienteResponseDTO {
     private long id;
     private String nome;
     private List<AllergeneResponseDTO> allergeniPresenti;
 
-    public String getNome() {
-        return nome;
-    }
-
-    public void setNome(String nome) {
-        this.nome = nome;
-    }
-
-    public List<AllergeneResponseDTO> getAllergeniPresenti() {
-        return allergeniPresenti;
-    }
-
-    public void setAllergeniPresenti(List<AllergeneResponseDTO> allergeniPresenti) {
-        this.allergeniPresenti = allergeniPresenti;
-    }
-
-    public long getId() {
-        return id;
-    }
-
-    public void setId(long id) {
-        this.id = id;
-    }
 }

@@ -1,24 +1,14 @@
 package dev.antoniogrillo.corsocinecaeddue.dto.res;
 
+import lombok.Getter;
+import lombok.Setter;
+
 import java.time.LocalDateTime;
 
+@Setter
+@Getter
 public class MessageErrorDTO {
     private String message;
     private LocalDateTime dataOraChiamata;
 
-    public String getMessage() {
-        return message;
-    }
-
-    public void setMessage(String message) {
-        this.message = message;
-    }
-
-    public LocalDateTime getDataOraChiamata() {
-        return dataOraChiamata;
-    }
-
-    public void setDataOraChiamata(LocalDateTime dataOraChiamata) {
-        this.dataOraChiamata = dataOraChiamata;
-    }
 }

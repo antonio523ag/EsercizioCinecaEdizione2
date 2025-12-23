@@ -1,6 +1,7 @@
 package dev.antoniogrillo.corsocinecaeddue.configuration;
 
 import dev.antoniogrillo.corsocinecaeddue.repository.UtenteRepository;
+import lombok.RequiredArgsConstructor;
 import org.jspecify.annotations.NullMarked;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
@@ -15,13 +16,11 @@ import org.springframework.security.crypto.password.PasswordEncoder;
 import java.util.Objects;
 
 @Configuration
+@RequiredArgsConstructor
 public class SecurityConfig {
 
     private final UtenteRepository repo;
 
-    public SecurityConfig(UtenteRepository repo) {
-        this.repo = repo;
-    }
 
     @Bean
     @NullMarked

@@ -3,19 +3,18 @@ package dev.antoniogrillo.corsocinecaeddue.controller;
 import dev.antoniogrillo.corsocinecaeddue.dto.req.AggiungiPietanzaDTO;
 import dev.antoniogrillo.corsocinecaeddue.dto.res.PietanzaResponseDTO;
 import dev.antoniogrillo.corsocinecaeddue.service.def.PietanzaService;
+import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
 
 @RestController
+@RequiredArgsConstructor
 public class PietanzaController {
 
     private final PietanzaService service;
 
-    public PietanzaController(PietanzaService service) {
-        this.service = service;
-    }
 
     @PostMapping("/authenticated/pietanza/add")
     ResponseEntity<PietanzaResponseDTO> save(@RequestBody AggiungiPietanzaDTO pietanza) {

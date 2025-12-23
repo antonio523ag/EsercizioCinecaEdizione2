@@ -8,22 +8,19 @@ import dev.antoniogrillo.corsocinecaeddue.model.Pietanza;
 import dev.antoniogrillo.corsocinecaeddue.repository.IngredienteRepository;
 import dev.antoniogrillo.corsocinecaeddue.repository.PietanzaRepository;
 import dev.antoniogrillo.corsocinecaeddue.service.def.PietanzaService;
+import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
 
 @Service
+@RequiredArgsConstructor
 public class PietanzaServiceImpl implements PietanzaService {
 
     private final PietanzaRepository repo;
     private final IngredienteRepository ingredienteRepository;
     private final PietanzaMapper mapper;
 
-    public PietanzaServiceImpl(PietanzaRepository repo, IngredienteRepository ingredienteRepository, PietanzaMapper mapper) {
-        this.repo = repo;
-        this.ingredienteRepository = ingredienteRepository;
-        this.mapper = mapper;
-    }
 
 
     @Override

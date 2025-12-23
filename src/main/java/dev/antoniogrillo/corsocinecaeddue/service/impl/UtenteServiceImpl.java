@@ -1,5 +1,6 @@
 package dev.antoniogrillo.corsocinecaeddue.service.impl;
 
+import dev.antoniogrillo.corsocinecaeddue.dto.req.CambiaPasswordRequestDTO;
 import dev.antoniogrillo.corsocinecaeddue.dto.req.LoginRequestDTO;
 import dev.antoniogrillo.corsocinecaeddue.dto.req.RegistraUtenteDTO;
 import dev.antoniogrillo.corsocinecaeddue.dto.res.LoginResponseDTO;
@@ -10,6 +11,7 @@ import dev.antoniogrillo.corsocinecaeddue.model.Utente;
 import dev.antoniogrillo.corsocinecaeddue.repository.UtenteRepository;
 import dev.antoniogrillo.corsocinecaeddue.service.def.TokenGranterService;
 import dev.antoniogrillo.corsocinecaeddue.service.def.UtenteService;
+import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
 import org.springframework.web.server.ResponseStatusException;
@@ -17,17 +19,14 @@ import org.springframework.web.server.ResponseStatusException;
 import java.util.List;
 
 @Service
+@RequiredArgsConstructor
 public class UtenteServiceImpl implements UtenteService {
 
     private final UtenteRepository repo;
     private final UtenteMapper mapper;
     private final TokenGranterService tokenGranter;
 
-    public UtenteServiceImpl(UtenteRepository repo, UtenteMapper mapper, TokenGranterService tokenGranter) {
-        this.repo = repo;
-        this.mapper = mapper;
-        this.tokenGranter = tokenGranter;
-    }
+
 
     @Override
     public UtenteResponseDTO save(RegistraUtenteDTO utente) {
@@ -59,6 +58,15 @@ public class UtenteServiceImpl implements UtenteService {
         u.setRuolo(Ruolo.ADMIN);
         u=repo.save(u);
         return mapper.toUtenteResponseDTO(u);
+    }
+
+    @Override
+    public void cambiaPassword(CambiaPasswordRequestDTO request, long idUtente) {
+        Utente u=repo.findById(idUtente).orElseThrow(()->new ResponseStatusException(HttpStatus.NOT_FOUND,"utente non trovato"));
+        if(request.getPassword()==null||request.getPassword().isEmpty()) throw new ResponseStatusException(HttpStatus.BAD_REQUEST,"password non valida");
+        if(!request.getPassword().equals(request.getConfermaPassword())) throw new ResponseStatusException(HttpStatus.BAD_REQUEST,"password non valida");
+        u.setPassword(request.getPassword());
+        repo.save(u);
     }
 
     private UtenteResponseDTO save(RegistraUtenteDTO utente,Ruolo ruolo){

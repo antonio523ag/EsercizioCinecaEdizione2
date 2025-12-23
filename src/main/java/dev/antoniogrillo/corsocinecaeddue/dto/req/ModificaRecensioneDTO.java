@@ -1,22 +1,13 @@
 package dev.antoniogrillo.corsocinecaeddue.dto.req;
 
+import lombok.Getter;
+import lombok.Setter;
+
+@Setter
+@Getter
 public class ModificaRecensioneDTO {
     private int voto;
     private long idRecensione;
+    private long version;
 
-    public int getVoto() {
-        return voto;
-    }
-
-    public void setVoto(int voto) {
-        this.voto = voto;
-    }
-
-    public long getIdRecensione() {
-        return idRecensione;
-    }
-
-    public void setIdRecensione(long idRecensione) {
-        this.idRecensione = idRecensione;
-    }
 }
